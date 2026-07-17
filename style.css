@@ -1,0 +1,704 @@
+/* ===========================
+   GOOGLE FONT & RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9ec7,#ffcce6,#ffd6f5,#f7d4ff);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+    color:rgb(107, 34, 83);
+}
+
+/* ===========================
+   BACKGROUND ANIMATION
+=========================== */
+
+@keyframes bgMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* ===========================
+   SCREEN LAYOUT
+=========================== */
+
+.screen{
+
+position:absolute;
+top:0;
+left:0;
+
+width:100%;
+height:100vh;
+
+display:none;
+
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+padding:30px;
+text-align:center;
+
+transition:1s;
+
+}
+
+.screen.active{
+
+display:flex;
+animation:fadeIn .8s ease;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+/* ===========================
+   HEADINGS
+=========================== */
+
+h1{
+
+font-size:3rem;
+margin-bottom:20px;
+text-shadow:0 5px 15px rgba(0,0,0,.2);
+
+}
+
+h2{
+
+font-size:2rem;
+margin-bottom:20px;
+
+}
+
+h3{
+
+margin-top:20px;
+font-size:28px;
+
+}
+
+p{
+
+font-size:20px;
+max-width:700px;
+line-height:1.8;
+
+}
+
+/* ===========================
+   TYPEWRITER
+=========================== */
+
+.typewriter{
+
+overflow:hidden;
+border-right:4px solid rgb(199, 65, 121);
+white-space:nowrap;
+animation:
+
+typing 3s steps(40,end),
+blink .8s infinite;
+
+}
+
+@keyframes typing{
+
+from{
+
+width:0;
+
+}
+
+to{
+
+width:100%;
+
+}
+
+}
+
+@keyframes blink{
+
+50%{
+
+border-color:transparent;
+
+}
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+button{
+
+padding:15px 35px;
+
+border:none;
+
+border-radius:50px;
+
+font-size:20px;
+
+cursor:pointer;
+
+margin-top:25px;
+
+font-weight:bold;
+
+transition:.3s;
+
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+
+}
+
+/* Main Buttons */
+
+#startBtn,
+#nextStory,
+#continueBtn,
+#challengeBtn,
+#promiseBtn,
+#finishBtn,
+#yesBtn{
+
+background:#ff3b82;
+color:white;
+
+}
+
+#startBtn:hover,
+#nextStory:hover,
+#continueBtn:hover,
+#challengeBtn:hover,
+#promiseBtn:hover,
+#finishBtn:hover,
+#yesBtn:hover{
+
+transform:scale(1.08);
+box-shadow:0 15px 25px rgba(255,0,120,.35);
+
+}
+
+/* NO Button */
+
+#noBtn{
+
+background:white;
+color:#ff4081;
+
+position:absolute;
+
+left:60%;
+
+top:65%;
+
+}
+
+/* ===========================
+   STORY BOX
+=========================== */
+
+.story-box{
+
+background:rgba(255,255,255,.15);
+
+padding:35px;
+
+border-radius:25px;
+
+backdrop-filter:blur(10px);
+
+max-width:700px;
+
+box-shadow:0 0 30px rgba(255,255,255,.2);
+
+}
+
+.story-text{
+
+margin:18px 0;
+
+opacity:0;
+
+animation:slideUp .8s forwards;
+
+}
+
+.story-text:nth-child(1){
+
+animation-delay:.5s;
+
+}
+
+.story-text:nth-child(2){
+
+animation-delay:2s;
+
+}
+
+.story-text:nth-child(3){
+
+animation-delay:3.5s;
+
+}
+
+.story-text:nth-child(4){
+
+animation-delay:5s;
+
+}
+
+.story-text:nth-child(5){
+
+animation-delay:6.5s;
+
+}
+
+@keyframes slideUp{
+
+from{
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+/* ===========================
+   LOVE METER
+=========================== */
+
+.progress{
+
+width:80%;
+max-width:600px;
+
+height:35px;
+
+background:white;
+
+border-radius:40px;
+
+overflow:hidden;
+
+margin-top:35px;
+
+}
+
+#progressBar{
+
+width:0%;
+
+height:100%;
+
+background:linear-gradient(90deg,#ff3b82,#ff87b5);
+
+transition:width .5s;
+
+}
+
+/* ===========================
+   SLIDER
+=========================== */
+
+input[type=range]{
+
+width:80%;
+
+margin-top:40px;
+
+accent-color:#ff3b82;
+
+}
+
+#loveValue{
+
+margin-top:25px;
+
+font-size:40px;
+
+font-weight:bold;
+
+color:white;
+
+}
+
+/* ===========================
+   PROMISE SECTION
+=========================== */
+
+#promise label{
+
+display:block;
+
+margin:18px;
+
+font-size:22px;
+
+cursor:pointer;
+
+}
+
+input[type=checkbox]{
+
+transform:scale(1.5);
+
+margin-right:12px;
+
+}
+/* ===========================
+   FLOATING HEARTS
+=========================== */
+
+#hearts,
+#sparkles{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4f9a;
+    animation:floatHeart linear forwards;
+}
+
+@keyframes floatHeart{
+
+0%{
+    transform:translateY(100vh) scale(.5);
+    opacity:0;
+}
+
+20%{
+    opacity:1;
+}
+
+100%{
+    transform:translateY(-120vh) rotate(360deg) scale(1.2);
+    opacity:0;
+}
+
+}
+
+/* ===========================
+   SPARKLES
+=========================== */
+
+.sparkle{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 0 15px white;
+    animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+
+0%,100%{
+opacity:.2;
+transform:scale(.5);
+}
+
+50%{
+opacity:1;
+transform:scale(1.4);
+}
+
+}
+
+/* ===========================
+   BIG HEART
+=========================== */
+
+.bigHeart{
+
+font-size:120px;
+
+margin-top:40px;
+
+animation:heartbeat 1s infinite;
+
+}
+
+@keyframes heartbeat{
+
+0%{
+transform:scale(1);
+}
+
+25%{
+transform:scale(1.2);
+}
+
+50%{
+transform:scale(.95);
+}
+
+75%{
+transform:scale(1.25);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+/* ===========================
+   CERTIFICATE
+=========================== */
+
+.certificate{
+
+background:white;
+
+color:#ff4081;
+
+padding:40px;
+
+border-radius:25px;
+
+width:90%;
+max-width:700px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+
+animation:zoomIn 1s;
+
+}
+
+.certificate h1{
+
+font-size:45px;
+
+}
+
+.certificate h2{
+
+margin:15px 0;
+
+}
+
+.certificate h3{
+
+font-size:30px;
+
+margin:20px 0;
+
+}
+
+@keyframes zoomIn{
+
+from{
+
+transform:scale(.6);
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+opacity:1;
+
+}
+
+}
+
+/* ===========================
+   ENDING
+=========================== */
+
+#ending{
+
+background:linear-gradient(rgb(197, 115, 128),);
+
+}
+
+#ending h1{
+
+font-size:65px;
+
+animation:glow 2s infinite;
+
+}
+
+#endingText{
+
+margin-top:20px;
+
+font-size:22px;
+
+max-width:700px;
+
+}
+
+@keyframes glow{
+
+0%{
+
+text-shadow:0 0 10px white;
+
+}
+
+50%{
+
+text-shadow:0 0 30px pink;
+
+}
+
+100%{
+
+text-shadow:0 0 10px white;
+
+}
+
+}
+
+/* ===========================
+   BUTTON BOUNCE
+=========================== */
+
+button:hover{
+
+animation:bounce .5s;
+
+}
+
+@keyframes bounce{
+
+0%{
+transform:translateY(0);
+}
+
+30%{
+transform:translateY(-8px);
+}
+
+60%{
+transform:translateY(3px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+/* ===========================
+   MOBILE RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+h1{
+
+font-size:38px;
+
+}
+
+h2{
+
+font-size:28px;
+
+}
+
+p{
+
+font-size:18px;
+
+}
+
+button{
+
+width:90%;
+font-size:18px;
+
+}
+
+.story-box{
+
+padding:20px;
+
+}
+
+.certificate{
+
+padding:20px;
+
+}
+
+.bigHeart{
+
+font-size:80px;
+
+}
+
+.progress{
+
+width:95%;
+
+}
+
+input[type=range]{
+
+width:95%;
+
+}
+
+}
